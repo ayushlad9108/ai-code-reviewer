@@ -1,0 +1,180 @@
+AI Code Reviewer for Git Repositories — Project Report
+
+1. Executive Summary
+
+The AI Code Reviewer for Git Repositories is a full-stack MERN web application that allows developers to connect, analyze, and review GitHub repositories using Artificial Intelligence.
+
+The system integrates Firebase Authentication for secure login and leverages the Gemini API for intelligent code review, recommendations, and bug detection.
+
+The platform simplifies automated code review workflows by enabling users to connect GitHub repositories, perform AI-based analysis, and receive structured improvement reports directly through the web interface.
+
+Key Achievements
+• Full MERN Stack Implementation (MongoDB, Express.js, React.js, Node.js)
+• Firebase Authentication (Email/Password, Google, and GitHub)
+• AI-powered code review using Gemini API
+• Automatic repository cloning and analysis
+• Responsive UI with modern design and intuitive workflow
+
+2. Project Overview
+
+2.1 Purpose
+The purpose of this project is to automate the code review process for developers and teams by utilizing AI. It helps users analyze their codebases for:
+• Logic or syntax errors
+• Security vulnerabilities
+• Performance bottlenecks
+• Code structure and best practices
+• Recommendations for improvement
+
+2.2 Target Users
+• Software developers seeking automated feedback on code
+• Teams using GitHub for version control
+• Students and learners who want AI-based guidance on their code
+• Organizations needing scalable code quality analysis
+
+2.3 Core Functionality
+User Authentication
+• Login via Firebase (Email/Password, Google, GitHub)
+• JWT authentication for secure backend communication
+
+Repository Management
+• Connect GitHub repositories using OAuth
+• Clone public repositories for analysis
+
+AI Code Review
+• Uses Gemini API to generate intelligent code feedback
+• Identifies bugs, complexity, and optimization opportunities
+
+Report Generation
+• AI-generated detailed review with categorized suggestions
+
+Dashboard
+• View analyzed repositories and AI-generated reports
+• Track past reviews and improvements
+
+3. Technology Stack & Architecture
+
+Layer           Technology                  Purpose
+Frontend        React.js, Tailwind CSS     Responsive user interface
+Backend         Node.js, Express.js        RESTful APIs and AI logic
+Database        MongoDB (Mongoose ODM)     Store users, repositories, and reviews
+Authentication  Firebase                   Email/Google/GitHub login
+AI Model        Gemini API (Google AI)     Code analysis and review
+Version Control GitHub Integration         Repository connection and cloning
+
+4. System Architecture
+
+4.1 Architecture Pattern
+The project follows the three-tier MERN architecture:
+
+Layer           Components                      Responsibilities
+Presentation    React Components, Firebase SDK  UI rendering and user authentication
+Application     Express.js Routes, AI Middleware Business logic and code review
+Data            MongoDB                         Stores users, repo metadata, and review results
+
+Data Flow:
+User logs in → connects GitHub repo → backend clones repository → AI analyzes code → report stored in MongoDB → user views report in dashboard.
+
+5. Backend Implementation
+
+5.1 Technologies
+• Node.js: Runtime environment for server-side logic
+• Express.js: Routing and API structure
+• Mongoose: ODM for MongoDB
+• Axios: For API calls (Gemini/AI)
+• jsonwebtoken: For secure communication
+• Firebase Admin SDK: Token verification
+
+5.2 Key API Routes
+Method  Endpoint            Description
+POST    /api/auth/login     Authenticates Firebase user
+POST    /api/repo/clone     Clones the user's GitHub repository
+POST    /api/ai/review      Sends repo code to Gemini API for analysis
+GET     /api/ai/report/:id  Retrieves AI-generated review report
+GET     /api/health         Health check endpoint
+
+6. Frontend Implementation
+
+6.1 Key Components
+Component           Description
+Login.jsx           Handles Firebase authentication (Email, Google, GitHub)
+Dashboard.jsx       Displays repositories and review results
+RepoCard.jsx        Shows individual repository details
+AIChat.jsx          Interactive AI chat for code-related queries
+ReviewReport.jsx    Displays AI-generated review with code insights
+
+6.2 Styling
+• Framework: Tailwind CSS
+• Design: Clean, responsive, and intuitive layout
+• Animation: Framer Motion (optional)
+
+7. Database Schema (MongoDB)
+
+Collections
+Users
+• name, email, firebaseUID, authProvider
+
+Repositories
+• userId, repoName, githubURL, clonedPath
+
+Reviews
+• repoId, aiResponse, createdAt
+
+8. Firebase Integration
+
+Steps:
+1. Created Firebase project and configured Authentication.
+2. Enabled Email/Password, Google, and GitHub login.
+3. Added Authorized Domains for local and deployed URLs.
+4. Integrated Firebase SDK in frontend for login.
+5. Verified ID tokens on backend using Firebase Admin SDK.
+
+9. AI Integration (Gemini API)
+
+Flow:
+1. User selects repository for review.
+2. Backend extracts code snippets or files.
+3. Sends structured prompt to Gemini API.
+4. Receives detailed AI review.
+5. Stores and displays response in the frontend.
+
+Model Used: gemini-pro-latest
+
+Response Includes:
+• Bug detection
+• Code quality analysis
+• Optimization recommendations
+• Security vulnerabilities
+
+10. Features Implemented
+
+Feature                         Status
+Firebase Auth (Email/Google/GitHub)  ✅ Implemented
+GitHub Repo Integration              ✅ Implemented
+Gemini AI Review                     ✅ Implemented
+Report Dashboard                     ✅ Implemented
+JWT-based Secure API                 ✅ Implemented
+MongoDB Storage                      ✅ Implemented
+
+11. Challenges & Solutions
+
+Challenge                           Solution
+Integrating Gemini API with Express    Used official @google/generative-ai SDK
+Handling multiple auth providers        Implemented Firebase Auth and token verification
+Cloning and analyzing large repos      Restricted size and limited to code file types
+Managing rate limits                   Batched AI requests with error handling
+
+12. Future Enhancements
+
+• Add code fix suggestions via AI auto-commit.
+• Support private GitHub repositories.
+• Add role-based user access.
+• Integration with CI/CD pipelines.
+• Include performance and security grading.
+
+13. Conclusion
+
+The AI Code Reviewer for Git Repositories project demonstrates a powerful use case of AI in software development.
+
+By combining the MERN stack with Firebase authentication and Gemini AI, the system provides a seamless experience for developers to review, analyze, and improve their code efficiently.
+
+The project showcases end-to-end full-stack skills, from authentication to AI integration, making it an excellent demonstration of practical, modern web development.

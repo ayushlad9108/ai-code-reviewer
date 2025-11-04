@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 220 70% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 70% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 70% 15%;
+
+    --primary: 220 70% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 270 70% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 30% 92%;
+    --muted-foreground: 220 30% 40%;
+
+    --accent: 270 70% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 30% 88%;
+    --input: 210 30% 88%;
+    --ring: 220 70% 35%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(220, 70%, 35%), hsl(270, 70%, 60%));
+    --gradient-hero: linear-gradient(135deg, hsl(220, 70%, 25%) 0%, hsl(270, 70%, 50%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0, 0%, 100%) 0%, hsl(210, 40%, 98%) 100%);
+    
+    --shadow-glow: 0 0 40px hsla(270, 70%, 60%, 0.3);
+    --shadow-card: 0 10px 30px -10px hsla(220, 70%, 35%, 0.15);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 220 65% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 60% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 60% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 220 70% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 270 70% 65%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 50% 15%;
+    --muted-foreground: 210 30% 65%;
+
+    --accent: 270 70% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 50% 20%;
+    --input: 220 50% 20%;
+    --ring: 270 70% 65%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(220, 70%, 45%), hsl(270, 70%, 65%));
+    --gradient-hero: linear-gradient(135deg, hsl(220, 70%, 15%) 0%, hsl(270, 70%, 30%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(220, 60%, 12%) 0%, hsl(220, 60%, 10%) 100%);
+    
+    --shadow-glow: 0 0 40px hsla(270, 70%, 65%, 0.4);
+    --shadow-card: 0 10px 30px -10px hsla(220, 70%, 25%, 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}
